@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # === 后端：Apache + PHP ===
+  apache:
+    build:
+      context: ./apache
+      dockerfile: Dockerfile
+    container_name: range-apache
+    restart: unless-stopped
+    volumes:
+      - ./web:/var/www/html
+    environment:
+      - DB_HOST=db
+      - DB_USER=range_user
+      - DB_PASS=range_pass
+      - DB_NAME=range_db
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8080"
+    networks:
+      - range-net
+
+  # === 缓存层：Nginx（反向代理 + 缓存）===
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: range-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./web:/var/www/html:ro
+    depends_on:
+      - apache
+    networks:
+      - range-net
+
+  # === 数据库：MariaDB ===
+  db:
+    image: mariadb:10.11
+    container_name: range-db
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_pass_123
+      - MYSQL_DATABASE=range_db
+      - MYSQL_USER=range_user
+      - MYSQL_PASSWORD=range_pass
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - range-net
+
+volumes:
+  db_data:
+
+networks:
+  range-net:
+    driver: bridge

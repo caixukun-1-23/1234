@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Microsoft YaHei', sans-serif;
+    background: #0a0e17;
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+h1 {
+    color: #00ff88;
+    font-size: 1.6em;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(0,255,136,.2);
+}
+h2 {
+    color: #00ff88;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+.vuln-card {
+    background: #121826;
+    border: 1px solid #1e2a45;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+.vuln-card p, .section p {
+    line-height: 1.8;
+    color: #8899aa;
+    font-size: 14px;
+}
+.section {
+    background: #121826;
+    border: 1px solid #1e2a45;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+.code-block {
+    background: #0a0e17;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+    border-left: 3px solid #00ff88;
+}
+.code-block code, .code-block pre {
+    color: #00ff88;
+    font-size: 13px;
+}
+.exploit-box {
+    background: #1a1a2e;
+    border: 1px solid #ff4444;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+}
+.exploit-box h3 {
+    color: #ff6644;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+.exploit-box pre {
+    font-size: 12px;
+    color: #aabbcc;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+input, select, button {
+    background: #1e2a45;
+    border: 1px solid #334466;
+    color: #e0e0e0;
+    border-radius: 5px;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+button {
+    background: #00ff88;
+    color: #111;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover {
+    background: #00cc66;
+}
+a {
+    color: #4488ff;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+table {
+    border-color: #1e2a45;
+}
+th {
+    color: #00ff88;
+}
+td {
+    color: #ccc;
+}
+hr {
+    border: none;
+    border-top: 1px solid #1e2a45;
+    margin: 20px 0;
+}
